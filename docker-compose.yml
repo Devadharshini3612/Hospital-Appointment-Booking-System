@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  hospital-app:
+    build: .
+    container_name: hospital-appointment-booking
+    ports:
+      - "8081:8081"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - JAVA_OPTS=-Xmx512m -Xms256m
+    volumes:
+      - ./logs:/app/logs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8081/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Optional: Add a database service if you want to use PostgreSQL instead of H2
+  # postgres:
+  #   image: postgres:15-alpine
+  #   container_name: hospital-postgres
+  #   environment:
+  #     POSTGRES_DB: hospital_db
+  #     POSTGRES_USER: hospital_user
+  #     POSTGRES_PASSWORD: hospital_password
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   ports:
+  #     - "5432:5432"
+  #   restart: unless-stopped
+
+# volumes:
+#   postgres_data:
+
+
+
+
+
+
+
+
+
